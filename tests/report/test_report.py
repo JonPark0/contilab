@@ -43,3 +43,16 @@ def test_rank_table_across_presets():
     df = pd.concat([fake_results(naive=[0.1], er=[0.5], ewc=[0.3]).assign(preset=p) for p in ("a", "b", "c")])
     md, st = rank_table(df, "acc")
     assert st["avg_ranks"]["er"] == pytest.approx(1.0) and "CD" in md
+
+
+def test_labels_from_empty_text_columns_raise_no_warning():
+    # A results.csv without any variant reads `variant` and `cell` as float NaN columns. fillna("") on them is
+    # deprecated (pandas 3 warns, pandas 4 will raise), so the labels are built without it.
+    import warnings
+
+    df = pd.concat([fake_results(naive=[0.1], er=[0.5]).assign(preset=p) for p in ("a", "b")])
+    df = df.assign(variant=float("nan"), cell=float("nan"), selected=True)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        md, st = rank_table(df, "acc")
+    assert "er (tuned)" in md and st["avg_ranks"]["er (tuned)"] == pytest.approx(1.0)

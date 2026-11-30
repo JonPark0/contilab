@@ -28,10 +28,18 @@ LOWER_IS_BETTER = {"forgetting", "relative_forgetting", "stability_gap", "window
                    "model_bytes", "total_flops"}
 
 
+def _text(df: pd.DataFrame, col: str) -> pd.Series:
+    """A text column with "" for missing values. A CSV column without any value is read as float NaN, and filling a
+    float column with "" is deprecated in pandas 3 (an error in pandas 4), so cast to object first."""
+    if col not in df.columns:
+        return pd.Series("", index=df.index)
+    return df[col].astype(object).fillna("").astype(str)
+
+
 def with_labels(df: pd.DataFrame) -> pd.DataFrame:
     """`label` = method, plus its variant (extra matrix axes / sweep values) when there is one; ✓ marks the
     variant chosen on validation accuracy (§5.3)."""
-    variant = df["variant"].fillna("").astype(str) if "variant" in df.columns else pd.Series("", index=df.index)
+    variant = _text(df, "variant")
     sel = _selected(df)
     return df.assign(label=[(m if not v else f"{m} [{v}]") + (" ✓" if s is True else "")
                             for m, v, s in zip(df["method"], variant, sel)])
@@ -112,7 +120,7 @@ def axis_tables(df: pd.DataFrame, preset: str, baseline: str = "naive") -> dict[
 
 def _rank_labels(d: pd.DataFrame) -> pd.DataFrame:
     """A tuned method keeps one label across benchmarks even when the selected variant differs between them."""
-    cell = d["cell"].fillna("").astype(str) if "cell" in d.columns else pd.Series("", index=d.index)
+    cell = _text(d, "cell")
     labels = [f"{m}{f' [{c}]' if c else ''} (tuned)" if s is True else lab
               for m, c, s, lab in zip(d["method"], cell, _selected(d), d["label"])]
     return d.assign(label=labels)
