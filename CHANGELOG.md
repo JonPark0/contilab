@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.1 — 2026-11-30
 
 ### Changed
 - `gpu` profile: continual evaluation every 20 steps on the vision presets instead of 50, so windowed forgetting is
@@ -21,6 +21,8 @@
 - `engine.compile: off` without quotes (or the override `engine.compile=off`) turns compilation off. YAML reads it
   as `false`, and only the string `"off"` disabled compilation, so it compiled. Other values than `auto`, `on` and
   `off` are rejected.
+- Report tables no longer fill float columns with text. A results CSV without any variant reads `variant` and
+  `cell` as float NaN, and `fillna("")` on them warns in pandas 3 and will raise in pandas 4.
 
 ## 0.4.0 — 2026-11-09
 
