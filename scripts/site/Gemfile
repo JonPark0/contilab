@@ -1,0 +1,6 @@
+# Local build of the docs site with the GitHub Pages builder, for scripts/check_site.py.
+# The theme comes from its gem instead of `remote_theme`, at the version pinned in docs/_config.yml.
+source "https://rubygems.org"
+gem "github-pages", group: :jekyll_plugins
+gem "just-the-docs", ENV.fetch("JTD_VERSION", "0.12.0")
+gem "webrick"
