@@ -608,7 +608,7 @@ almost all of it from bf16, so the CIFAR presets train in bf16 without compile.
 
 | # | Criterion | Verdict | Evidence |
 |---|---|---|---|
-| 1 | Smoke profile: every method and consolidation path finishes within 60 s; all tests pass | Met | 90 smoke runs within the 60 s test on an idle 4-core CPU (about 40 s); 217 tests pass on Python 3.11 and 3.13 in CI (5 network tests skipped by default) |
+| 1 | Smoke profile: every method and consolidation path finishes within 60 s; all tests pass | Met | 90 smoke runs within the 60 s test on an idle 4-core CPU (about 40 s); 225 tests pass on Python 3.11 and 3.13 in CI (5 network tests skipped by default) |
 | 2 | CPU profile matrix completes in the session and produces a report | Met, with the budget deviations listed above | 432/432 runs finished (432 done, 0 diverged, 0 failed); `report.md` / `report.html` generated |
 | 3 | Split MNIST Class-IL ordering Naive < {EWC, LwF} < {ER, DER++} < Joint (mean ACC) | Partly met: not for EWC | 0.196 < 0.228 (LwF) < 0.858 / 0.871 < 0.950, each step on all 6 seeds (exact Wilcoxon p = 0.031, the minimum for 6 pairs). EWC with λ = 30 equals Naive (0.196, higher on 2 of 6 seeds, p = 1); λ = 100 was ahead by 0.001 on every seed |
 | 4 | `contilab bench` reports vmap / compile speed-ups | Met | MLP vmap E=8: 3.8×; ResNet bf16 + compile: 2.3×; ResNet vmap: no gain (reported) |
